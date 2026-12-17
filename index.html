@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172554">
+<title>Math Recovery Challenge | ม.1</title>
+<style>
+:root{--navy:#172554;--blue:#2563eb;--sky:#eff6ff;--ink:#172033;--muted:#64748b;--line:#e2e8f0;--green:#15803d;--gold:#d97706}
+*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,sans-serif;line-height:1.55}
+header{background:linear-gradient(135deg,#172554,#1d4ed8);color:white;padding:26px 18px 24px;border-radius:0 0 26px 26px}
+.wrap{max-width:760px;margin:auto;padding:0 14px}header .tag{font-size:12px;letter-spacing:1.5px;color:#bfdbfe;font-weight:700}h1{font-size:27px;line-height:1.2;margin:8px 0}header p{margin:6px 0;color:#dbeafe}.stats{display:flex;gap:9px;margin-top:18px}.stat{flex:1;background:#ffffff18;border:1px solid #ffffff24;border-radius:13px;padding:10px;text-align:center}.stat b{display:block;font-size:21px}.stat small{color:#dbeafe}
+main{padding:18px 0 40px}.card{background:white;border:1px solid var(--line);border-radius:17px;padding:17px;margin:13px 0;box-shadow:0 4px 16px #0f172a08}.card h2{font-size:20px;margin:0 0 10px}.muted{color:var(--muted);font-size:14px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.pill{font-size:12px;padding:4px 9px;border-radius:99px;background:#dbeafe;color:#1d4ed8;font-weight:700}.field{display:block;margin:12px 0 5px;font-weight:650;font-size:14px}input[type=text]{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:11px;font-size:16px;background:#fff}
+button{border:0;border-radius:12px;padding:12px 15px;font-size:15px;font-weight:700;cursor:pointer;background:var(--blue);color:white}button.secondary{background:#eaf0f8;color:#1e293b}button.ghost{background:white;border:1px solid var(--line);color:#334155}button:disabled{opacity:.45;cursor:not-allowed}.full{width:100%;margin-top:10px}.tabs{display:flex;gap:8px;overflow:auto;padding:5px 0 10px}.tabs button{white-space:nowrap;padding:9px 12px;font-size:13px}.tabs button.active{background:var(--navy)}.lesson{background:#eff6ff;border-left:4px solid #3b82f6;padding:12px;border-radius:10px;margin:10px 0}.math{font-family:Georgia,serif;font-size:21px;text-align:center;padding:10px;color:#1e3a8a;background:#f8fafc;border-radius:10px;margin:8px 0}.q{padding:13px 0;border-bottom:1px solid var(--line)}.q:last-child{border:0}.q p{font-weight:650;margin:0 0 9px}.option{display:flex;gap:9px;align-items:flex-start;padding:9px;border:1px solid var(--line);border-radius:10px;margin:7px 0;font-size:14px}.option input{margin-top:4px;accent-color:var(--blue)}.hide{display:none!important}.result{text-align:center;padding:18px;background:#f0fdf4;border-radius:14px}.result.fail{background:#fff7ed}.score{font-size:38px;font-weight:800;color:var(--green)}.result.fail .score{color:var(--gold)}footer{text-align:center;color:#94a3b8;font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="tag">MATH RECOVERY CHALLENGE · M.1</div>
+<h1>ภารกิจพิชิตสมการ</h1>
+<p>ความพยายามอีกครั้ง คือโอกาสของความสำเร็จ</p>
+<div class="stats"><div class="stat"><b>03</b><small>ภารกิจ</small></div><div class="stat"><b>15</b><small>ข้อสอบ</small></div><div class="stat"><b>70%</b><small>เกณฑ์ผ่าน</small></div></div>
+</div></header>
+<main class="wrap">
+<section class="card" id="register">
+<div class="row"><h2>ยินดีต้อนรับสู่ภารกิจ</h2><span class="pill">เริ่มต้นที่นี่</span></div>
+<label class="field" for="student">ชื่อ–นามสกุล</label><input id="student" type="text" placeholder="กรอกชื่อและนามสกุล">
+<label class="field" for="room">ระดับชั้น / ห้อง</label><input id="room" type="text" value="ม.1" placeholder="เช่น ม.1/1">
+<button class="full" onclick="start()">เริ่มภารกิจ →</button>
+<p class="muted">กรอกชื่อก่อนเริ่มเรียน เพื่อแสดงชื่อในผลการทำกิจกรรม</p>
+</section>
+<section id="activities" class="hide">
+<div class="card">
+<div class="row"><h2 id="hello">ภารกิจของคุณ</h2><span class="pill" id="progress">0/3 ด่าน</span></div>
+<div class="tabs"><button class="active" id="tab1" onclick="showTab(1)">ด่าน 1 ทบทวน</button><button id="tab2" onclick="showTab(2)">ด่าน 2 ฝึกทักษะ</button><button id="tab3" onclick="showTab(3)">ด่าน 3 สอบจริง</button></div>
+</div>
+<section id="stage1" class="card">
+<div class="row"><h2>ด่าน 1 · ทบทวนความรู้</h2><span class="pill">LEARN</span></div>
+<p>สมการ คือ ประโยคสัญลักษณ์ทางคณิตศาสตร์ที่มีเครื่องหมายเท่ากับ (=) และมีตัวแปรแทนจำนวนที่ยังไม่ทราบค่า</p>
+<div class="lesson"><b>หลักสำคัญ: สมบัติการเท่ากัน</b><br>เมื่อทำการดำเนินการเดียวกันกับทั้งสองข้างของสมการ ความเท่ากันยังคงอยู่</div>
+<div class="lesson"><b>การดำเนินการตรงข้าม</b><br>บวก ↔ ลบ<br>คูณ ↔ หาร</div>
+<b>ตัวอย่างที่ 1</b><div class="math">x + 7 = 15<br>x = 15 − 7<br>x = 8</div>
+<b>ตัวอย่างที่ 2</b><div class="math">3x = 21<br>x = 21 ÷ 3<br>x = 7</div>
+<b>ตัวอย่างที่ 3</b><div class="math">2x + 5 = 17<br>2x = 17 − 5 = 12<br>x = 12 ÷ 2 = 6</div>
+<button class="full" onclick="showTab(2)">เข้าใจแล้ว ไปด่าน 2 →</button>
+</section>
+<section id="stage2" class="card hide">
+<div class="row"><h2>ด่าน 2 · ฝึกทักษะ</h2><span class="pill">PRACTICE</span></div>
+<p class="muted">ลองทำแบบฝึกหัด 5 ข้อ ระบบจะแสดงเฉลยหลังตรวจคำตอบ</p>
+<div id="practice"></div><button class="full" onclick="checkPractice()">ตรวจคำตอบด่าน 2</button><div id="practiceResult"></div>
+<button class="full secondary" onclick="showTab(3)">ไปด่าน 3: ข้อสอบจริง →</button>
+</section>
+<section id="stage3" class="card hide">
+<div class="row"><h2>ด่าน 3 · พิชิตข้อสอบ</h2><span class="pill">FINAL EXAM</span></div>
+<p>ข้อสอบ 15 ข้อ ข้อละ 1 คะแนน ต้องได้อย่างน้อย <b>11 คะแนน</b> จึงผ่านเกณฑ์ 70%</p>
+<div id="exam"></div><button class="full" id="submitExam" onclick="submitExam()">ส่งข้อสอบและตรวจคะแนน</button><div id="examResult"></div>
+</section>
+</section>
+<section class="card">
+<h2>สำหรับครูผู้สอน</h2>
+<p class="muted">ต้นแบบนี้เก็บผลการทำกิจกรรมไว้ในเบราว์เซอร์ของอุปกรณ์ที่ใช้เท่านั้น ยังไม่ใช่ระบบฐานข้อมูลกลาง ครูจึงยังไม่สามารถเห็นคะแนนจากโทรศัพท์ของนักเรียนทุกคนได้</p>
+<button class="secondary" onclick="showTeacher()">ดูผลบนอุปกรณ์นี้</button>
+<div id="teacher" class="hide"></div>
+</section>
+</main>
+<footer>Math Recovery Challenge · คณิตศาสตร์ ชั้นมัธยมศึกษาปีที่ 1</footer>
+<script>
+const practiceQs=[
+{q:"จงหาค่า x จาก x + 6 = 14",o:["6","7","8","9"],a:2,e:"x = 14 − 6 = 8"},
+{q:"จงหาค่า x จาก x − 5 = 9",o:["4","13","14","15"],a:1,e:"x = 9 + 5 = 14"},
+{q:"จงหาค่า x จาก 4x = 28",o:["6","7","8","9"],a:1,e:"x = 28 ÷ 4 = 7"},
+{q:"จงหาค่า x จาก 2x + 3 = 13",o:["4","5","6","7"],a:1,e:"2x = 10 ดังนั้น x = 5"},
+{q:"จงหาค่า x จาก 3x − 6 = 12",o:["4","5","6","7"],a:2,e:"3x = 18 ดังนั้น x = 6"}
+];
+const examQs=[
+{q:"จงหาค่า x จาก x + 7 = 15",o:["6","7","8","9"],a:2,e:"x = 15 − 7 = 8"},
+{q:"จงหาค่า x จาก x − 9 = 4",o:["5","12","13","14"],a:2,e:"x = 4 + 9 = 13"},
+{q:"จงหาค่า x จาก 3x = 21",o:["6","7","8","9"],a:1,e:"x = 21 ÷ 3 = 7"},
+{q:"จงหาค่า x จาก x ÷ 4 = 5",o:["9","16","20","25"],a:2,e:"x = 5 × 4 = 20"},
+{q:"จงหาค่า x จาก 2x + 3 = 13",o:["4","5","6","8"],a:1,e:"2x = 10 ดังนั้น x = 5"},
+{q:"จงหาค่า x จาก 4x − 8 = 12",o:["4","5","6","7"],a:1,e:"4x = 20 ดังนั้น x = 5"},
+{q:"สมการใดมีคำตอบ x = 6",o:["x + 2 = 10","2x = 12","x − 3 = 4","3x = 15"],a:1,e:"2(6) = 12"},
+{q:"ถ้า 5x = 45 แล้ว x มีค่าเท่าไร",o:["7","8","9","10"],a:2,e:"x = 45 ÷ 5 = 9"},
+{q:"จงหาค่า x จาก 3x + 5 = 20",o:["3","4","5","6"],a:2,e:"3x = 15 ดังนั้น x = 5"},
+{q:"จงหาค่า x จาก 2(x + 3) = 18",o:["5","6","7","9"],a:1,e:"x + 3 = 9 ดังนั้น x = 6"},
+{q:"จงหาค่า x จาก 5x − 10 = 15",o:["3","4","5","6"],a:2,e:"5x = 25 ดังนั้น x = 5"},
+{q:"ถ้า x + 12 = 30 แล้ว x มีค่าเท่าไร",o:["16","18","20","22"],a:1,e:"x = 30 − 12 = 18"},
+{q:"จำนวนหนึ่งคูณด้วย 4 ได้ 36 เขียนเป็นสมการใด",o:["x + 4 = 36","x − 4 = 36","4x = 36","x ÷ 4 = 36"],a:2,e:"คูณด้วย 4 เขียนเป็น 4x"},
+{q:"แม่มีอายุ 3 เท่าของลูก ถ้าลูกอายุ x ปีและแม่อายุ 36 ปี สมการใดถูกต้อง",o:["x + 3 = 36","3x = 36","x − 3 = 36","x ÷ 3 = 36"],a:1,e:"แม่มีอายุเป็น 3 เท่าของลูก จึงได้ 3x = 36"},
+{q:"ตรวจสอบว่า x = 4 เป็นคำตอบของ 2x + 1 = 9 หรือไม่",o:["เป็น เพราะ 9 = 9","ไม่เป็น เพราะ 8 ≠ 9","เป็น เพราะ 4 + 1 = 5","ไม่เป็น เพราะ 2 + 4 = 6"],a:0,e:"แทนค่าได้ 2(4) + 1 = 9 เป็นจริง"}
+];
+let student="",room="ม.1",examDone=false;
+function start(){student=document.getElementById('student').value.trim();room=document.getElementById('room').value.trim()||"ม.1";if(!student){alert("กรุณากรอกชื่อก่อนเริ่มภารกิจ");return}document.getElementById('register').classList.add('hide');document.getElementById('activities').classList.remove('hide');document.getElementById('hello').textContent="ยินดีต้อนรับ "+student;renderQuestions("practice",practiceQs,"p");renderQuestions("exam",examQs,"e");showTab(1)}
+function showTab(n){[1,2,3].forEach(i=>{document.getElementById('stage'+i).classList.toggle('hide',i!==n);document.getElementById('tab'+i).classList.toggle('active',i===n)})}
+function renderQuestions(id,arr,prefix){document.getElementById(id).innerHTML=arr.map((q,i)=>`<div class="q"><p>${i+1}. ${q.q}</p>${q.o.map((o,j)=>`<label class="option"><input type="radio" name="${prefix}${i}" value="${j}"><span>${o}</span></label>`).join('')}<div class="muted" id="${prefix}feedback${i}"></div></div>`).join('')}
+function checkPractice(){let score=0;practiceQs.forEach((q,i)=>{let v=document.querySelector(`input[name="p${i}"]:checked`);let f=document.getElementById('pfeedback'+i);if(v&&+v.value===q.a){score++;f.textContent="✓ ถูกต้อง — "+q.e;f.style.color="#15803d"}else{f.textContent="คำตอบ: "+q.o[q.a]+" — "+q.e;f.style.color="#b45309"}});document.getElementById('practiceResult').innerHTML=`<div class="lesson"><b>ผลการฝึก: ${score}/5 คะแนน</b><br>ทบทวนข้อที่ผิด แล้วลองฝึกอีกครั้งได้เลย</div>`}
+function submitExam(){if(examDone)return;let score=0,unanswered=[];examQs.forEach((q,i)=>{let v=document.querySelector(`input[name="e${i}"]:checked`);if(!v)unanswered.push(i+1);else if(+v.value===q.a)score++});if(unanswered.length){alert("กรุณาตอบให้ครบทุกข้อ ยังไม่ได้ตอบข้อ "+unanswered.join(", "));return}examDone=true;let passed=score>=11;document.querySelectorAll('#exam input').forEach(x=>x.disabled=true);document.getElementById('submitExam').disabled=true;let percent=(score/15*100).toFixed(2);document.getElementById('examResult').innerHTML=`<div class="result ${passed?'':'fail'}"><div style="font-size:35px">${passed?'🏆':'💪'}</div><h2>${passed?'ภารกิจสำเร็จ!':'ยังไม่ผ่านเกณฑ์'}</h2><div class="score">${score}/15</div><b>${percent}%</b><p>${passed?'ยินดีด้วย คุณผ่านเกณฑ์ 70% แล้ว':'ต้องได้อย่างน้อย 11 คะแนน ลองทบทวนและฝึกฝนเพิ่มเติม'}</p></div><h3>เฉลยและวิธีทำ</h3>`+examQs.map((q,i)=>{let v=document.querySelector(`input[name="e${i}"]:checked`);return `<div class="lesson"><b>ข้อ ${i+1}: ${v&&+v.value===q.a?'ตอบถูก':'ตอบผิด'}</b><br>คำตอบ: ${q.o[q.a]}<br>${q.e}</div>`}).join('');
+let rec={name:student,room,score,percent,passed:passed?'ผ่าน':'ไม่ผ่าน',date:new Date().toLocaleString('th-TH')};let data=JSON.parse(localStorage.getItem('mathRecoveryResults')||'[]');data.push(rec);localStorage.setItem('mathRecoveryResults',JSON.stringify(data));document.getElementById('progress').textContent=passed?'ผ่าน 3/3 ด่าน':'สอบแล้ว';}
+function showTeacher(){let el=document.getElementById('teacher');el.classList.toggle('hide');let data=JSON.parse(localStorage.getItem('mathRecoveryResults')||'[]');el.innerHTML='<h3>ผลการสอบบนอุปกรณ์นี้</h3>'+(data.length?data.map(x=>`<div class="lesson"><b>${esc(x.name)}</b> (${esc(x.room)})<br>${x.score}/15 · ${x.percent}% · <b>${x.passed}</b><br><small>${x.date}</small></div>`).join(''):'<p class="muted">ยังไม่มีผลสอบที่บันทึกไว้บนอุปกรณ์นี้</p>')+'<button class="secondary" onclick="exportCSV()">ดาวน์โหลดผลเป็น CSV</button>'}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function exportCSV(){let d=JSON.parse(localStorage.getItem('mathRecoveryResults')||'[]');if(!d.length){alert('ยังไม่มีข้อมูล');return}let rows=[['ชื่อ','ชั้น','คะแนน','เปอร์เซ็นต์','ผล','วันเวลา'],...d.map(x=>[x.name,x.room,x.score,x.percent,x.passed,x.date])];let csv='\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='math-recovery-results.csv';a.click();URL.revokeObjectURL(a.href)}
+</script>
+</body></html>
